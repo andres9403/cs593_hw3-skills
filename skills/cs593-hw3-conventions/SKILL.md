@@ -1,47 +1,60 @@
 ---
 name: cs593-hw3-conventions
-description: Shared rules for the HW3 Jinja bug-fixing assignment (pallets/jinja issue 2069 on Jinja 3.1.6) - integrity limits, workspace layout, evidence log, and human checkpoints. Read with any cs593-hw3-* phase skill; it does not authorize an action by itself.
+description: Shared rules for the CS593 HW3 bug-fixing workflow on any repository and GitHub issue - task context file, integrity limits, workspace layout, evidence log, and human checkpoints. Read with any cs593-hw3-* phase skill; it does not authorize an action by itself.
 license: MIT
 metadata:
-  author: Adapted from SECQUOIA agent-skills (gh-workflow-conventions) for HW3
+  author: Adapted from SECQUOIA agent-skills (gh-workflow-conventions) for CS593 HW3
 ---
 
-# HW3 Conventions
+# CS593 HW3 Conventions
 
-Shared policy for `cs593-hw3-reproduce`, `cs593-hw3-root-cause`, `cs593-hw3-fix-validate`, and `cs593-hw3-submit-report`. The assignment grades the **process** as much as the patch: the student must later show, with screenshots, how the agent explored, guessed, erred, and corrected itself. Every rule below serves either academic integrity or that evidence trail.
+Shared policy for `cs593-hw3-reproduce`, `cs593-hw3-root-cause`, `cs593-hw3-fix-validate`, and `cs593-hw3-submit-report`. The workflow fixes **one reported bug in an unfamiliar, already-cloned repository, starting from a fixed base version**, and grades the **process** as much as the patch: the student must later show, with screenshots, how the agent explored, guessed, erred, and corrected itself. Every rule below serves either academic integrity or that evidence trail. Nothing here is specific to one project or issue.
 
-## Fixed facts
+## Task context
 
-- Upstream: `https://github.com/pallets/jinja`, tag `3.1.6` (annotated tag; dereference with `git rev-parse 3.1.6^{commit}`).
-- Bug: issue `#2069` - `jinja2.meta.find_undeclared_variables()` reports a name as undeclared although it is assigned in every branch of an `if/elif/else`. Reporter says 3.1.4 was correct and 3.1.5 regressed, suspecting the fix for `#1253` (PR `#1665`).
-- Test framework: `pytest`, tests under `tests/`, existing meta tests in `tests/test_api.py::TestMeta`, symbol-tracking tests in `tests/test_idtracking.py`. Pinned test deps: `requirements/tests.txt`. Changelog: `CHANGES.rst`.
+`cs593-hw3-reproduce` resolves these parameters once and writes them to `<clone>/hw3/context.md`; later phases read that file instead of asking again. Ask the student only for values that cannot be derived.
+
+| Key | Source | Example |
+|---|---|---|
+| `issue` | student (required): URL or `owner/repo#N` | `https://github.com/org/proj/issues/123` |
+| `upstream` | derived from the issue URL | `org/proj` |
+| `base_ref` | student (required): the mandated starting tag/commit | `v2.4.1` |
+| `base_sha` | `git rev-parse <base_ref>^{commit}` | `abc1234...` |
+| `clone` | student path, else cwd if it is a clone of `upstream` or a fork of it | `~/proj` |
+| `origin` | `git remote get-url origin` (student's fork, the submission repo) | `me/proj` |
+| `branch` | `hw3/issue-<N>` | `hw3/issue-123` |
+| `test_cmd` | repository docs/CI (see Execution) | `python -m pytest -v --tb=short` |
+| `test_file` | chosen in Part 1 per repo conventions | `tests/test_issue_123.py` |
+| `target` | the public function/command/behavior the issue is about | `pkg.module.func()` |
+
+Also record any assignment-specific constraints the student states (forbidden versions, deadlines, required file locations).
 
 ## Integrity limits (never relax these)
 
-1. Start from 3.1.6. Never install, vendor, or diff against a Jinja release or branch newer than 3.1.6, and never "fix" by upgrading.
-2. Do not look at upstream fixes. Do not open later versions of source files on `main`, PRs or commits that reference `#2069`, forks' patches, or patches pasted in issue comments, blog posts, or Q&A sites. If such content is encountered by accident, stop reading, record it in the log, and tell the student.
-3. Allowed history: the issue body, git history **up to and including 3.1.6** (`git log`, `git blame`, `git show`), and the pre-3.1.6 change that introduced the regression (#1253 / #1665). Understanding what a change did is investigation; copying a later fix is not.
-4. Allowed oracle: an *old* release (3.1.4) in a separate throwaway venv may be used to compare behavior, never as code to copy. Remember 3.1.4 had its own bug (#1253), so it is not ground truth.
+1. Start from `base_ref`. Never install, vendor, or diff against a newer release or the default branch to obtain behavior, and never "fix" by upgrading.
+2. Do not look at upstream fixes. Do not open later versions of the affected source on the default branch, PRs or commits that reference the issue, forks' patches, or patches pasted in issue comments, blog posts, or Q&A sites. The student's fork's default branch may be newer than `base_ref`: never read source from it. If such content is encountered by accident, stop reading, record it in the log, and tell the student.
+3. Allowed history: the issue body, git history **up to and including `base_sha`** (`git log`, `git blame`, `git show`), and issues/PRs that were merged before `base_ref` (e.g. a change the reporter suspects caused a regression). Understanding what a change did is investigation; copying a later fix is not.
+4. Allowed oracle: an *older* release in a separate throwaway environment may be used to compare behavior, never as code to copy. An older release is not ground truth; it may have its own bugs.
 5. Never fabricate evidence: no invented outputs, no staged "mistakes", no claim that a test ran when it did not. If the agent was wrong, the log says so plainly; if it was right the first time, the log says that too.
 
 ## Workspace layout
 
 ```
-<clone>/                       # student's existing fork clone (default ~/jinja), branch hw3/issue-2069 from 3.1.6
-  .venv/                       # project env (gitignored)
+<clone>/                       # student's existing clone; branch hw3/issue-<N> from base_ref
+  <env dir>/                   # project env, excluded via .git/info/exclude
   hw3/
-    agent-log.md               # chronological process journal (committed)
-    evidence/                  # captured command outputs (committed)
-      NN-<phase>-<what>.txt
-    diag/                      # throwaway diagnostic scripts (committed only if cited in the report)
-  tests/test_issue_2069.py     # reproduction + validation tests (or the location chosen in cs593-hw3-reproduce)
+    context.md                 # task context (above)
+    agent-log.md               # chronological process journal
+    evidence/                  # captured command outputs, NN-<phase>-<what>.txt
+    diag/                      # diagnostic scripts
+  <test_file>                  # reproduction + validation tests in the repo's own test framework
 ```
 
-The clone already exists (default `~/jinja`, a fork of pallets/jinja with `origin` = student's fork, `upstream` = pallets/jinja); phase skills never clone it again. Its `main` branch is newer than 3.1.6 - never read source from it. Keep the scratch oracle venv (3.1.4) **outside** the clone.
+Keep any oracle environment **outside** the clone. `hw3/` is committed so graders can trace the process.
 
 ## Evidence log protocol
 
-Append to `hw3/agent-log.md` at every meaningful step, newest last, using this entry shape:
+Append to `hw3/agent-log.md` at every meaningful step, newest last:
 
 ```markdown
 ### [Part N] <short title> - <YYYY-MM-DD HH:MM>
@@ -52,22 +65,20 @@ Append to `hw3/agent-log.md` at every meaningful step, newest last, using this e
 - **Screenshot:** suggested capture for the report (or "none").
 ```
 
-Capture full command output with `... 2>&1 | tee hw3/evidence/NN-<phase>-<what>.txt`, and always record the git SHA (`git rev-parse --short HEAD`) and whether the tree was dirty. Prefixes: `01-` through `19-` Part 1, `20-` Part 2, `30-` Part 3, `40-` Part 4.
-
-Record student interventions verbatim (quote the prompt), because the report must say how much human guidance was needed.
+Capture output with `<cmd> 2>&1 | tee hw3/evidence/NN-<phase>-<what>.txt` and record `git rev-parse --short HEAD` plus whether the tree was dirty. Prefixes: `01-19` Part 1, `20-29` Part 2, `30-39` Part 3, `40-49` Part 4. Record student interventions verbatim (quote the prompt): the report must say how much human guidance was needed.
 
 ## Human checkpoints
 
-Each phase skill ends at a checkpoint. At a checkpoint:
+Each phase ends at a checkpoint:
 
 1. Summarize in at most ten lines what was established, with evidence file paths.
-2. List `📸 Screenshot now:` items - the terminal views the student should capture before continuing.
+2. List `📸 Screenshot now:` items - the views the student should capture before continuing.
 3. List open doubts honestly (what is unverified, what might be wrong).
 4. Stop. Do not start the next phase until the student says so. Never declare the bug "fixed" before `cs593-hw3-fix-validate` has passed its full gate.
 
 ## Execution conventions
 
-- Use the clone's `.venv` (`uv venv` + `uv pip install -r requirements/tests.txt -e .`, or `python -m venv` + `pip`). Verify `python -c "import jinja2, sys; print(jinja2.__file__, jinja2.__version__)"` resolves to `<clone>/src/jinja2` before trusting any result.
-- Run tests with `python -m pytest` from the clone root, matching `tox.ini` (`pytest -v --tb=short`).
-- Keep edits inside the clone. Do not touch the student's other checkouts. Commit or push only when the active phase skill says so; pushing to GitHub is outward-facing and needs the student's explicit go-ahead.
-- Follow Jinja's style: type hints, double quotes, black/flake8 via `.pre-commit-config.yaml`, small focused diffs, a `CHANGES.rst` entry for a user-visible fix.
+- Discover how the project builds and tests from its own sources, in this order: CONTRIBUTING/README/docs, CI workflows (`.github/workflows`), task runners (`tox.ini`, `noxfile.py`, `Makefile`, `package.json`, `Cargo.toml`, ...), pinned requirement files. Record the chosen `test_cmd` and why.
+- Create an isolated environment inside the clone (e.g. `.venv` via `uv`/`venv`, `node_modules` via the lockfile) without touching global installs. Verify the code under test is imported/built **from the clone** (e.g. print the module's `__file__` and version) before trusting any result.
+- Keep edits inside the clone; do not touch other checkouts. Commit only when the active phase says so. Pushing is outward-facing and needs the student's explicit go-ahead. Never open a PR against `upstream`.
+- Follow the project's style and tooling (formatters, linters, type checkers, changelog format) for any change.
