@@ -19,6 +19,7 @@ Add `HW3.md` at the repo root and prepend a short banner to `README.md` linking 
 - Reproduce the original failure: check out the library source from the base, e.g. `git checkout <base-sha> -- src/`, then `python -m pytest tests/test_issue_2069.py -v`; state which tests are expected to fail and why. Then restore with `git checkout HEAD -- src/` and run again to see them pass.
 - Run validation and regression tests; expected summary counts copied from the real evidence files.
 - Map of `hw3/` (log, evidence, diag) and of the commits.
+- Tooling: link to the skills repository used to drive the agent (`https://github.com/andres9403/cs593_hw3-skills`) and the skill invoked for each part.
 
 Verify every command in `HW3.md` by running it in a fresh clone of the local branch (`git clone <clone> <scratch>`), not just in the working tree.
 
