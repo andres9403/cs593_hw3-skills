@@ -47,6 +47,7 @@ Also record any assignment-specific constraints the student states (forbidden ve
     agent-log.md               # chronological process journal
     evidence/                  # captured command outputs, NN-<phase>-<what>.txt
     diag/                      # diagnostic scripts
+    checkpoints/part<N>.md     # verbatim checkpoint report of each phase
   <test_file>                  # reproduction + validation tests in the repo's own test framework
 ```
 
@@ -74,7 +75,8 @@ Each phase ends at a checkpoint:
 1. Summarize in at most ten lines what was established, with evidence file paths.
 2. List `📸 Screenshot now:` items - the views the student should capture before continuing.
 3. List open doubts honestly (what is unverified, what might be wrong).
-4. Stop. Do not start the next phase until the student says so. Never declare the bug "fixed" before `cs593-hw3-fix-validate` has passed its full gate.
+4. Save the checkpoint message verbatim to `hw3/checkpoints/part<N>.md` (header: skill, branch, commit, date) and commit it with the phase's other files, so the report can quote it.
+5. Stop. Do not start the next phase until the student says so. Never declare the bug "fixed" before `cs593-hw3-fix-validate` has passed its full gate.
 
 ## Execution conventions
 

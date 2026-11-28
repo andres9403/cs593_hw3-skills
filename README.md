@@ -72,6 +72,7 @@ Anything else you type after a command is passed to the agent as extra instructi
   hw3/agent-log.md     # chronological journal: action, observation, hypothesis, agent missteps, screenshot hints, your prompts
   hw3/evidence/        # tee'd outputs: 01-* setup/repro, 20-* root cause, 30-* fix/validation, 40-* submission
   hw3/diag/            # diagnostic scripts
+  hw3/checkpoints/     # each phase's checkpoint report, saved verbatim
   <tests>/test_issue_<N>.*
 ```
 

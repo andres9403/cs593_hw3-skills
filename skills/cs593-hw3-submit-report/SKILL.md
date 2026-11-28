@@ -29,7 +29,7 @@ Show the student `git log --oneline <base_sha>..HEAD` and get explicit approval 
 
 ## 3. Reflection report
 
-Draft `hw3/report/report.md` and build the PDF with `pandoc report.md -o report.pdf --pdf-engine=xelatex` (fall back to LibreOffice/HTML if needed). Write from `hw3/agent-log.md` and the evidence files only - every claim cites an evidence file, commit, or log entry. Structure:
+Draft `hw3/report/report.md` and build the PDF with `pandoc report.md -o report.pdf --pdf-engine=xelatex` (fall back to LibreOffice/HTML if needed). Write from `hw3/agent-log.md`, `hw3/checkpoints/`, and the evidence files only - every claim cites an evidence file, commit, or log entry. Structure:
 
 1. **Repository understanding and bug reproduction** - relevant components (component map), the bug, how the agent explored (files opened, detours), reproduction tests and red output.
 2. **Bug localization and root cause** - the code (path:lines at base), the mechanism, relation to earlier changes; the hypothesis list including refuted ones; incorrect assumptions, irrelevant code visited, guidance the student had to give.
