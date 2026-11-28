@@ -27,7 +27,7 @@ Shared policy for `cs593-hw3-reproduce`, `cs593-hw3-root-cause`, `cs593-hw3-fix-
 ## Workspace layout
 
 ```
-<clone>/                       # git clone of pallets/jinja, branch hw3/issue-2069 from 3.1.6
+<clone>/                       # student's existing fork clone (default ~/jinja), branch hw3/issue-2069 from 3.1.6
   .venv/                       # project env (gitignored)
   hw3/
     agent-log.md               # chronological process journal (committed)
@@ -37,7 +37,7 @@ Shared policy for `cs593-hw3-reproduce`, `cs593-hw3-root-cause`, `cs593-hw3-fix-
   tests/test_issue_2069.py     # reproduction + validation tests (or the location chosen in cs593-hw3-reproduce)
 ```
 
-Default clone path: `~/hw3-jinja` unless the student names another. Keep the scratch oracle venv (3.1.4) **outside** the clone.
+The clone already exists (default `~/jinja`, a fork of pallets/jinja with `origin` = student's fork, `upstream` = pallets/jinja); phase skills never clone it again. Its `main` branch is newer than 3.1.6 - never read source from it. Keep the scratch oracle venv (3.1.4) **outside** the clone.
 
 ## Evidence log protocol
 

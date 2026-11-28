@@ -41,7 +41,7 @@ Run the phases in order. Every phase **stops at a human checkpoint**: it summari
 /cs593-hw3-reproduce ─▶ ✋ ─▶ /cs593-hw3-root-cause ─▶ ✋ ─▶ /cs593-hw3-fix-validate ─▶ ✋ ─▶ /cs593-hw3-submit-report ─▶ ✋
 ```
 
-1. **`/cs593-hw3-reproduce`** — clones Jinja to `~/hw3-jinja` (or a path you give), creates branch `hw3/issue-2069` from tag `3.1.6`, sets up `.venv`, records a baseline full-suite run, maps the relevant components starting from `jinja2/meta.py`, and adds `tests/test_issue_2069.py`, which must **fail on unmodified 3.1.6** at the assertion.
+1. **`/cs593-hw3-reproduce`** — uses your **existing** Jinja fork clone (default `~/jinja`, or a path you give; no re-cloning), fetches tag `3.1.6` from `upstream` if missing, creates branch `hw3/issue-2069` from tag `3.1.6`, sets up `.venv`, records a baseline full-suite run, maps the relevant components starting from `jinja2/meta.py`, and adds `tests/test_issue_2069.py`, which must **fail on unmodified 3.1.6** at the assertion.
 2. **`/cs593-hw3-root-cause`** — falsifiable hypotheses `H1, H2, …`, each tested by execution (intermediate-state dumps of a good vs. bad template, `git blame`/`git show` of the pre-3.1.6 change #1665) and marked `CONFIRMED`/`REFUTED`; ends with a *Root cause* section (file:lines, mechanism, affected template class).
 3. **`/cs593-hw3-fix-validate`** — plans and applies a minimal patch (+ `CHANGES.rst`), then must pass a validation gate:
    - reproduction tests now green (unchanged);
@@ -51,21 +51,21 @@ Run the phases in order. Every phase **stops at a human checkpoint**: it summari
    - full regression suite vs. baseline, style/type checks, rendering parity.
 
    Failed attempts are logged, not hidden; after three it stops and asks you.
-4. **`/cs593-hw3-submit-report`** — writes `HW3.md` (setup, reproduce-the-failure, run-the-tests), verifies it from a fresh clone, **asks your approval** before forking `pallets/jinja` and pushing, then drafts `hw3/report/report.pdf` from the evidence log with screenshot slots and `TODO(student)` markers for your own judgments.
+4. **`/cs593-hw3-submit-report`** — writes `HW3.md` (setup, reproduce-the-failure, run-the-tests), verifies it from a fresh clone, **asks your approval** before pushing the branch to your fork (`origin`) and making it the default branch, then drafts `hw3/report/report.pdf` from the evidence log with screenshot slots and `TODO(student)` markers for your own judgments.
 
 Example invocations:
 
 ```text
-/cs593-hw3-reproduce   clone to ~/hw3-jinja
+/cs593-hw3-reproduce   repo at ~/jinja
 /cs593-hw3-root-cause
 /cs593-hw3-fix-validate
-/cs593-hw3-submit-report  fork name: jinja-hw3-issue-2069
+/cs593-hw3-submit-report
 ```
 
 ## Evidence produced in the Jinja clone
 
 ```
-~/hw3-jinja/
+~/jinja/
   hw3/agent-log.md     # chronological journal: action, observation, hypothesis, agent missteps, screenshot hints, your prompts
   hw3/evidence/        # tee'd outputs: 01-* setup/repro, 20-* root cause, 30-* fix/validation, 40-* submission
   hw3/diag/            # diagnostic scripts

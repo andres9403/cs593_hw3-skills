@@ -12,7 +12,15 @@ Read [HW3 conventions](../cs593-hw3-conventions/SKILL.md) first; its integrity l
 
 ## 1. Set up a faithful base
 
-1. Clone (or reuse) the repository at the agreed path, then `git switch -c hw3/issue-2069 3.1.6`. Record `git rev-parse 3.1.6^{commit}` in the log - the report must identify the untouched base commit.
+The student has already cloned Jinja; **do not clone**. Use the existing clone (the path the student gives, else the current directory if it is a Jinja checkout, else `~/jinja`). If none is found, stop and ask.
+
+1. Preflight the existing clone and log the results:
+   - `git remote -v`: expect the student's fork as `origin` and `pallets/jinja` as `upstream` (add `upstream` only if missing).
+   - `git status --porcelain`: if the tree is dirty, stop and ask; never stash, reset, or discard the student's work.
+   - Ensure the base tag exists locally: `git rev-parse -q --verify 3.1.6^{commit} || git fetch upstream tag 3.1.6 --no-tags`.
+   - If `hw3/issue-2069` already exists, inspect it (`git log --oneline 3.1.6..hw3/issue-2069`) and reuse it rather than recreating; otherwise `git switch -c hw3/issue-2069 3.1.6`.
+   - Confirm `HEAD` descends from 3.1.6 and record `git rev-parse 3.1.6^{commit}` - the report must identify the untouched base commit.
+   - The fork's `main` is newer than 3.1.6 and may contain later changes: never read source from `main` (integrity limit 2); work only on the branch.
 2. Create the project environment per the conventions, install `requirements/tests.txt` and the package in editable mode, and verify import identity and `jinja2.__version__ == "3.1.6"`.
 3. Add `.venv/` to `.git/info/exclude` (not `.gitignore`) so the base tracked files stay untouched.
 4. Run the existing suite once (`python -m pytest -q`) and save it as `hw3/evidence/01-setup-baseline-suite.txt`. Note pre-existing failures/skips; they are the regression baseline for Part 3.

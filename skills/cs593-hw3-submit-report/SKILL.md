@@ -25,7 +25,7 @@ Verify every command in `HW3.md` by running it in a fresh clone of the local bra
 
 ## 2. Publish (outward-facing: ask first)
 
-Show the student the commit list (`git log --oneline 3.1.6..HEAD`) and get explicit approval before any push. Preferred: `gh repo fork pallets/jinja --clone=false --fork-name <name>` then add the remote and push `hw3/issue-2069`, and set it as the fork's default branch (`gh repo edit --default-branch`), so 3.1.6 history is preserved and the grader lands on the work. Alternative: a new public repo with `git push <remote> hw3/issue-2069` (the branch already contains the full 3.1.6 history). Confirm the repo is public and the base commit is reachable (`gh api repos/<owner>/<repo>/commits/<base-sha>`). Never open a PR against pallets/jinja.
+Show the student the commit list (`git log --oneline 3.1.6..HEAD`) and get explicit approval before any push. The clone's `origin` is already the student's fork: push `git push -u origin hw3/issue-2069` and, with approval, set it as the fork's default branch (`gh repo edit <owner>/<repo> --default-branch hw3/issue-2069`) so the grader lands on the work; the branch already contains the full 3.1.6 history. Only if `origin` is not a fork the student owns, ask before creating one (`gh repo fork pallets/jinja --clone=false`). Confirm the repo is public and the base commit is reachable (`gh api repos/<owner>/<repo>/commits/<base-sha>`). Never open a PR against pallets/jinja.
 
 ## 3. Reflection report
 
