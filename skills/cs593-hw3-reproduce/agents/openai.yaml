@@ -1,4 +1,4 @@
 interface:
   display_name: "HW3 Reproduce"
-  short_description: "Set up Jinja 3.1.6 and land red tests"
+  short_description: "Set up the base version and land red tests"
   default_prompt: "Use $cs593-hw3-reproduce for the CS593 HW3 bug-fixing workflow (issue URL + base version, existing clone)."
