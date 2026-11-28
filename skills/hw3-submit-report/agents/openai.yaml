@@ -1,0 +1,4 @@
+interface:
+  display_name: "HW3 Submit and Report"
+  short_description: "README, publish, reflection PDF"
+  default_prompt: "Use $hw3-submit-report for HW3 (pallets/jinja issue 2069 on Jinja 3.1.6)."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HW3 Conventions"
+  short_description: "Shared HW3 integrity and evidence rules"
+  default_prompt: "Use $hw3-conventions for HW3 (pallets/jinja issue 2069 on Jinja 3.1.6)."
