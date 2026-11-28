@@ -1,5 +1,5 @@
 ---
-name: hw3-reproduce
+name: cs593-hw3-reproduce
 description: HW3 Part 1 - set up Jinja 3.1.6, map the components relevant to meta.find_undeclared_variables, analyze issue 2069, and land red pytest reproduction tests with captured failure evidence. Does not diagnose the root cause or edit library source.
 license: MIT
 metadata:
@@ -8,7 +8,7 @@ metadata:
 
 # HW3 Part 1: Explore and Reproduce
 
-Read [HW3 conventions](../hw3-conventions/SKILL.md) first; its integrity limits and log protocol are binding. This phase must end with tests that **fail on unmodified 3.1.6 for the reported reason**, integrated into Jinja's pytest suite, plus logged evidence. Do not modify anything under `src/`.
+Read [HW3 conventions](../cs593-hw3-conventions/SKILL.md) first; its integrity limits and log protocol are binding. This phase must end with tests that **fail on unmodified 3.1.6 for the reported reason**, integrated into Jinja's pytest suite, plus logged evidence. Do not modify anything under `src/`.
 
 ## 1. Set up a faithful base
 
@@ -51,4 +51,4 @@ Read the issue **body** (`gh issue view 2069 -R pallets/jinja`). If reading comm
 
 Commit the tests and `hw3/` evidence as one commit: `Add failing reproduction tests for #2069` (tests are expected red; say so in the body). Do not push.
 
-Checkpoint per conventions. Screenshots to suggest: the reporter snippet's wrong output; the red pytest run; the component map. Then recommend `hw3-root-cause`.
+Checkpoint per conventions. Screenshots to suggest: the reporter snippet's wrong output; the red pytest run; the component map. Then recommend `cs593-hw3-root-cause`.

@@ -1,5 +1,5 @@
 ---
-name: hw3-root-cause
+name: cs593-hw3-root-cause
 description: HW3 Part 2 - localize the issue 2069 defect in Jinja 3.1.6 and explain why find_undeclared_variables misclassifies branch-assigned names, using hypothesis-driven, execution-backed diagnosis and an honest log of wrong turns. Produces a diagnosis, not a patch.
 license: MIT
 metadata:
@@ -8,7 +8,7 @@ metadata:
 
 # HW3 Part 2: Localize and Explain the Root Cause
 
-Read [HW3 conventions](../hw3-conventions/SKILL.md). Require the Part 1 red tests on the branch; if they are missing or green on the base, stop and route back to `hw3-reproduce`. The deliverable is an explanation of **why** the wrong name escapes, grounded in code and execution, not merely which line prints it. Do not leave source edits behind; diagnostics live in `hw3/diag/`.
+Read [HW3 conventions](../cs593-hw3-conventions/SKILL.md). Require the Part 1 red tests on the branch; if they are missing or green on the base, stop and route back to `cs593-hw3-reproduce`. The deliverable is an explanation of **why** the wrong name escapes, grounded in code and execution, not merely which line prints it. Do not leave source edits behind; diagnostics live in `hw3/diag/`.
 
 ## Method: hypothesis loop
 
@@ -41,4 +41,4 @@ Add a `## Root cause` section to `hw3/agent-log.md` containing:
 
 ## Checkpoint
 
-Checkpoint per conventions. Screenshots to suggest: the hypothesis list with refuted entries, the intermediate-state dump contrasting good vs. bad templates, and the blame/`git show` of #1665. Explicitly ask the student whether they accept the diagnosis or want to steer before `hw3-fix-validate`.
+Checkpoint per conventions. Screenshots to suggest: the hypothesis list with refuted entries, the intermediate-state dump contrasting good vs. bad templates, and the blame/`git show` of #1665. Explicitly ask the student whether they accept the diagnosis or want to steer before `cs593-hw3-fix-validate`.

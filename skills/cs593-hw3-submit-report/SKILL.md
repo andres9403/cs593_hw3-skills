@@ -1,5 +1,5 @@
 ---
-name: hw3-submit-report
+name: cs593-hw3-submit-report
 description: HW3 Part 4 - package the Jinja issue 2069 fix for submission - write the repository README, publish to a public GitHub repo that preserves the 3.1.6 base commit (with the student's approval), and draft the reflection report PDF from the evidence log with screenshot slots.
 license: MIT
 metadata:
@@ -8,7 +8,7 @@ metadata:
 
 # HW3 Part 4: Submission and Reflection Report
 
-Read [HW3 conventions](../hw3-conventions/SKILL.md). Require the Part 3 validation gate to be green in the log; if not, route back to `hw3-fix-validate`. Due: 2026-11-29 23:59 ET on Brightspace (PDF + public repo URL).
+Read [HW3 conventions](../cs593-hw3-conventions/SKILL.md). Require the Part 3 validation gate to be green in the log; if not, route back to `cs593-hw3-fix-validate`. Due: 2026-11-29 23:59 ET on Brightspace (PDF + public repo URL).
 
 ## 1. README
 

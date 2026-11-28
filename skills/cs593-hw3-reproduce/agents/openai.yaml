@@ -1,4 +1,4 @@
 interface:
   display_name: "HW3 Reproduce"
   short_description: "Set up Jinja 3.1.6 and land red tests"
-  default_prompt: "Use $hw3-reproduce for HW3 (pallets/jinja issue 2069 on Jinja 3.1.6)."
+  default_prompt: "Use $cs593-hw3-reproduce for HW3 (pallets/jinja issue 2069 on Jinja 3.1.6)."

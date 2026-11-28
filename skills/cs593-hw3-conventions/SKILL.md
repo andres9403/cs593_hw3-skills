@@ -1,6 +1,6 @@
 ---
-name: hw3-conventions
-description: Shared rules for the HW3 Jinja bug-fixing assignment (pallets/jinja issue 2069 on Jinja 3.1.6) - integrity limits, workspace layout, evidence log, and human checkpoints. Read with any hw3-* phase skill; it does not authorize an action by itself.
+name: cs593-hw3-conventions
+description: Shared rules for the HW3 Jinja bug-fixing assignment (pallets/jinja issue 2069 on Jinja 3.1.6) - integrity limits, workspace layout, evidence log, and human checkpoints. Read with any cs593-hw3-* phase skill; it does not authorize an action by itself.
 license: MIT
 metadata:
   author: Adapted from SECQUOIA agent-skills (gh-workflow-conventions) for HW3
@@ -8,7 +8,7 @@ metadata:
 
 # HW3 Conventions
 
-Shared policy for `hw3-reproduce`, `hw3-root-cause`, `hw3-fix-validate`, and `hw3-submit-report`. The assignment grades the **process** as much as the patch: the student must later show, with screenshots, how the agent explored, guessed, erred, and corrected itself. Every rule below serves either academic integrity or that evidence trail.
+Shared policy for `cs593-hw3-reproduce`, `cs593-hw3-root-cause`, `cs593-hw3-fix-validate`, and `cs593-hw3-submit-report`. The assignment grades the **process** as much as the patch: the student must later show, with screenshots, how the agent explored, guessed, erred, and corrected itself. Every rule below serves either academic integrity or that evidence trail.
 
 ## Fixed facts
 
@@ -34,7 +34,7 @@ Shared policy for `hw3-reproduce`, `hw3-root-cause`, `hw3-fix-validate`, and `hw
     evidence/                  # captured command outputs (committed)
       NN-<phase>-<what>.txt
     diag/                      # throwaway diagnostic scripts (committed only if cited in the report)
-  tests/test_issue_2069.py     # reproduction + validation tests (or the location chosen in hw3-reproduce)
+  tests/test_issue_2069.py     # reproduction + validation tests (or the location chosen in cs593-hw3-reproduce)
 ```
 
 Default clone path: `~/hw3-jinja` unless the student names another. Keep the scratch oracle venv (3.1.4) **outside** the clone.
@@ -63,7 +63,7 @@ Each phase skill ends at a checkpoint. At a checkpoint:
 1. Summarize in at most ten lines what was established, with evidence file paths.
 2. List `📸 Screenshot now:` items - the terminal views the student should capture before continuing.
 3. List open doubts honestly (what is unverified, what might be wrong).
-4. Stop. Do not start the next phase until the student says so. Never declare the bug "fixed" before `hw3-fix-validate` has passed its full gate.
+4. Stop. Do not start the next phase until the student says so. Never declare the bug "fixed" before `cs593-hw3-fix-validate` has passed its full gate.
 
 ## Execution conventions
 

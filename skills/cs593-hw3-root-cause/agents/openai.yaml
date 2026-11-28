@@ -1,4 +1,4 @@
 interface:
   display_name: "HW3 Root Cause"
   short_description: "Hypothesis-driven bug localization"
-  default_prompt: "Use $hw3-root-cause for HW3 (pallets/jinja issue 2069 on Jinja 3.1.6)."
+  default_prompt: "Use $cs593-hw3-root-cause for HW3 (pallets/jinja issue 2069 on Jinja 3.1.6)."

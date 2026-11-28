@@ -1,5 +1,5 @@
 ---
-name: hw3-fix-validate
+name: cs593-hw3-fix-validate
 description: HW3 Part 3 - implement a minimal, general fix for issue 2069 in Jinja 3.1.6 from the accepted root cause, then validate it with the red reproduction tests, a runtime-oracle test matrix, non-vacuity checks, and the full regression suite. Iterates on failures instead of claiming success.
 license: MIT
 metadata:
@@ -8,7 +8,7 @@ metadata:
 
 # HW3 Part 3: Fix and Validate
 
-Read [HW3 conventions](../hw3-conventions/SKILL.md). Require an accepted `## Root cause` in `hw3/agent-log.md`; if absent, route to `hw3-root-cause`. The patch must fix the mechanism, not the reporter's template, and must not simply stop reporting names inside conditionals.
+Read [HW3 conventions](../cs593-hw3-conventions/SKILL.md). Require an accepted `## Root cause` in `hw3/agent-log.md`; if absent, route to `cs593-hw3-root-cause`. The patch must fix the mechanism, not the reporter's template, and must not simply stop reporting names inside conditionals.
 
 ## 1. Design before editing
 
@@ -52,4 +52,4 @@ Before the checkpoint, read the final diff (`git diff 3.1.6 -- src/ CHANGES.rst`
 
 ## 5. Commit and checkpoint
 
-Commit separately: `Fix find_undeclared_variables for names set in all if branches (#2069)` (source + changelog), then `Add validation tests for #2069` (tests + evidence). Do not push. Checkpoint per conventions with a before/after table (test -> base result -> patched result). Screenshots to suggest: red-then-green run, the diff, any failed attempt and its correction, the full-suite summary line. Recommend `hw3-submit-report`.
+Commit separately: `Fix find_undeclared_variables for names set in all if branches (#2069)` (source + changelog), then `Add validation tests for #2069` (tests + evidence). Do not push. Checkpoint per conventions with a before/after table (test -> base result -> patched result). Screenshots to suggest: red-then-green run, the diff, any failed attempt and its correction, the full-suite summary line. Recommend `cs593-hw3-submit-report`.
