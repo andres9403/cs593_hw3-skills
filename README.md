@@ -17,6 +17,7 @@ They are adapted from [SECQUOIA/agent-skills](https://github.com/SECQUOIA/agent-
 | [`cs593-hw3-submit-report`](skills/cs593-hw3-submit-report/SKILL.md) | 4 — submission & reflection | `gh-issue-to-pr` publication | `HW3.md`, public fork preserving the base commit, report PDF draft + screenshot checklist |
 | [`cs593-hw3-review-pr`](skills/cs593-hw3-review-pr/SKILL.md) | loop mode — reviewer | `gh-review-pr` | Adversarial review of the current phase on the PR: re-runs claims on the exact head, tries to break them, posts one `COMMENT` verdict |
 | [`cs593-hw3-address-review`](skills/cs593-hw3-address-review/SKILL.md) | loop mode — author | `gh-address-review-comments` | Verified dispositions, append-only fixes within the phase scope, "who was right" log entries, PR replies |
+| [`cs593-hw3-compare`](skills/cs593-hw3-compare/SKILL.md) | comparison | — | Single-agent run vs adversarial loop on the same issue: cross-tests both fixes against both test sets, blinding audit, [pre-registered rubric](skills/cs593-hw3-compare/references/rubric.md), report section 5 |
 | [`cs593-hw3-verify-review`](skills/cs593-hw3-verify-review/SKILL.md) | loop mode — reviewer | `gh-verify-review-resolution` | Per-finding status on the new head, phase invariants re-checked, whether another round is justified |
 
 Each `skills/<name>/` folder holds a `SKILL.md` (Claude Code / Codex) and an `agents/openai.yaml` sidecar (Codex display metadata).
@@ -96,6 +97,21 @@ gh-pr-pipeline start https://github.com/<upstream>/issues/<N> \
 # (Codex's network is limited to GitHub)
 gh-pr-pipeline run https://github.com/<upstream>/issues/<N>
 gh-pr-pipeline respond <PR-url> continue|approve ...   # at each human gate
+```
+
+**Comparing both approaches.** For the homework discussion, the same issue can be solved
+twice. First with the manual phase skills (single agent), then with the loop, kept
+blind to the first run. `--author claude` keeps the author model the same as the
+single-agent run, so the comparison isolates the process. Without it, Codex is the
+author and model and process differ together.
+
+```bash
+gh repo edit <you>/<proj> --default-branch main   # hide the run-1 branch while run 2 works
+gh-pr-pipeline start https://github.com/<upstream>/issues/<N> --profile cs593-hw3 \
+  --pr-repo <you>/<proj> --base hw3/base-<base_ref> --author claude
+# ... run 2 to ready_to_merge, then on the run-1 branch:
+/cs593-hw3-compare      # fills the pre-registered rubric; asks before pushing
+                        # and before restoring the default branch
 ```
 
 The loop never touches `upstream`: no PR, comments, or cross-reference links.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HW3 Compare Runs"
+  short_description: "Compare single-agent and adversarial-loop runs"
+  default_prompt: "Use $cs593-hw3-compare to compare the single-agent HW3 run with the adversarial-loop run of the same issue using the pre-registered rubric."

@@ -20,7 +20,7 @@ Inputs: the issue (URL or `owner/repo#N`) and the base version are required; ask
    - `git status --porcelain`: if dirty, stop and ask; never stash, reset, or discard the student's work.
    - Ensure the base exists locally: `git rev-parse -q --verify <base_ref>^{commit} || git fetch upstream tag <base_ref> --no-tags` (or fetch the commit).
    - Reuse an existing `hw3/issue-<N>` branch after inspecting `git log --oneline <base_ref>..hw3/issue-<N>`; otherwise `git switch -c hw3/issue-<N> <base_ref>`.
-   - Loop mode: the clone is the pipeline's managed worktree, detached at `origin/<pr_base>`. Confirm that `HEAD` equals `base_sha`, then `git switch -c hw3/issue-<N>-loop` (or another unused `hw3/issue-<N>-<suffix>`). Do not reuse a branch that already holds a submission.
+   - Loop mode: the clone is the pipeline's managed worktree, detached at `origin/<pr_base>`. Confirm that `HEAD` equals `base_sha`, then `git switch -c hw3/issue-<N>-loop` (or another unused `hw3/issue-<N>-<suffix>`). Do not reuse a branch that already holds a submission. Write `00-blinding-refs.txt` (conventions, Blinding) and never read the refs it lists, other than your own and `pr_base`.
 3. Write `hw3/context.md` with every key from the conventions table.
 4. Discover `test_cmd` and set up the environment per the conventions; exclude env dirs via `.git/info/exclude`. Verify the code under test resolves to the clone and reports the base version.
 5. Run the existing suite once and save `01-setup-baseline-suite.txt`. Note pre-existing failures/skips; they are the regression baseline for Part 3.

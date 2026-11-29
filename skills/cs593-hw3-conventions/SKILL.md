@@ -152,3 +152,21 @@ branch. Those stay with the student and `cs593-hw3-submit-report`.
   claim, the disposition, and whether the reviewer or the author was right. The
   report's reflection section depends on this record.
 
+**Blinding for comparison runs.** A loop run may be a second, independent attempt
+at an issue that was already solved once. `cs593-hw3-compare` later compares the
+two runs. For that comparison to mean anything, the run must not see the other
+attempt:
+- Read only your own branch, `pr_base`, the base history, and the issue body.
+  Do not check out, `git show`, diff, `git log` (including `--all`), or open any
+  other `hw3/*` branch or tag, any other PR in the fork, other local checkouts of
+  the repository, or files outside your worktree and scratch space. Listing ref
+  names is allowed, so you can confirm your own branch.
+- Phase 1 records `git ls-remote origin` and `git branch -a` in
+  `hw3/evidence/00-blinding-refs.txt`. It states in the log that refs from other
+  runs, if any, were not read.
+- The reviewer treats any trace of another run as a **Blocking** integrity
+  finding: a foreign branch name or SHA, copied evidence, or a reference to an
+  earlier attempt. Author and reviewer get the same blinding rules.
+- Neither agent learns the other run's results, and nothing about them goes into
+  `hw3/context.md`. Only the student and `cs593-hw3-compare` know.
+

@@ -25,6 +25,7 @@ Read [conventions](../cs593-hw3-conventions/SKILL.md), especially **Loop mode**,
   - Phase 3 may touch production source, the changelog, tests, and `hw3/`.
   - Unrelated files, vendored code, and dependency bumps are findings.
 - **Provenance.** Search the diff, the log, and the diag scripts for later upstream versions, fix PRs, or copied patches (integrity limits 1-3). Any hit is Blocking.
+- **Blinding.** Check that `hw3/evidence/00-blinding-refs.txt` exists. Search the diff, the log, and the commit messages for other `hw3/*` branch names, foreign commit SHAs, and references to an earlier attempt. Any trace is Blocking (conventions, Blinding). Do not read other runs yourself either.
 - **Evidence honesty.** Re-run at least two evidence-producing commands the phase cites and compare them with the committed `hw3/evidence/*` files. Choose the most consequential ones. A mismatch you cannot explain by environment is Blocking (limit 5). Log entries that describe tests which were never committed or run are findings.
 
 ## 3. Attack the phase
