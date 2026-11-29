@@ -41,4 +41,4 @@ Add a `## Root cause` section to `hw3/agent-log.md` containing:
 
 ## Checkpoint
 
-Checkpoint per conventions. Screenshots to suggest: the hypothesis list with refuted entries, the good-vs-bad intermediate-state dump, the relevant blame/`git show`. Explicitly ask the student whether they accept the diagnosis or want to steer before `cs593-hw3-fix-validate`.
+Checkpoint per conventions. Screenshots to suggest: the hypothesis list with refuted entries, the good-vs-bad intermediate-state dump, the relevant blame/`git show`. Explicitly ask the student whether they accept the diagnosis or want to steer before `cs593-hw3-fix-validate`. Loop mode: commit and push to the PR branch, post the checkpoint comment, and record `ready`. The reviewer agent challenges the diagnosis, and the student's acceptance happens at the driver's human gate.

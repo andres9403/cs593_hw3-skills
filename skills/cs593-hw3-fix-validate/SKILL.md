@@ -47,4 +47,4 @@ Read the final diff (`git diff <base_sha> -- <production paths> <changelog>`) as
 
 ## 5. Commit and checkpoint
 
-Commit separately: `Fix <short symptom> (#<N>)` (source + changelog), then `Add validation tests for #<N>` (tests + evidence). Do not push. Checkpoint per conventions with a before/after table (test -> base result -> patched result). Screenshots to suggest: red-then-green run, the diff, any failed attempt and its correction, the full-suite summary. Recommend `cs593-hw3-submit-report`.
+Commit separately: `Fix <short symptom> (#<N>)` (source + changelog), then `Add validation tests for #<N>` (tests + evidence). Do not push; in loop mode, push both commits to the PR branch and record `ready` after the checkpoint comment, without marking the PR ready. Checkpoint per conventions with a before/after table (test -> base result -> patched result). Screenshots to suggest: red-then-green run, the diff, any failed attempt and its correction, the full-suite summary. Recommend `cs593-hw3-submit-report`.

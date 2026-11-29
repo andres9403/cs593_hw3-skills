@@ -8,7 +8,7 @@ metadata:
 
 # CS593 HW3 Part 4: Submission and Reflection Report
 
-Read [conventions](../cs593-hw3-conventions/SKILL.md) and `<clone>/hw3/context.md`. Require the Part 3 validation gate to be green in the log; if not, route back to `cs593-hw3-fix-validate`. Ask for the due date and submission channel if they are not in the context file.
+Read [conventions](../cs593-hw3-conventions/SKILL.md) and `<clone>/hw3/context.md`. Require the Part 3 validation gate to be green in the log; if not, route back to `cs593-hw3-fix-validate`. Loop mode: run this skill by hand after the pipeline reaches `ready_to_merge`, on the PR branch. Add a review-rounds table to `HW3.md` and to report section 4: phase, round, findings by severity, who was right, and links to the review and verify comments. Merging the PR into `pr_base` is optional and the student's decision. Ask for the due date and submission channel if they are not in the context file.
 
 ## 1. README
 

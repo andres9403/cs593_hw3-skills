@@ -1,0 +1,4 @@
+interface:
+  display_name: "HW3 Verify Review"
+  short_description: "Verify the author resolved HW3 review findings"
+  default_prompt: "Use $cs593-hw3-verify-review <PR-url> to verify whether the latest HW3 review findings were resolved."

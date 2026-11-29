@@ -1,0 +1,4 @@
+interface:
+  display_name: "HW3 Review PR"
+  short_description: "Adversarially review the current HW3 PR phase"
+  default_prompt: "Use $cs593-hw3-review-pr <PR-url> to adversarially review the current phase of the HW3 pull request."

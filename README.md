@@ -15,6 +15,9 @@ They are adapted from [SECQUOIA/agent-skills](https://github.com/SECQUOIA/agent-
 | [`cs593-hw3-root-cause`](skills/cs593-hw3-root-cause/SKILL.md) | 2 — localization & root cause | `gh-triage-issue`, `scientific-reviewer-explainer` | Hypothesis log (incl. refuted ones), execution-backed root-cause write-up |
 | [`cs593-hw3-fix-validate`](skills/cs593-hw3-fix-validate/SKILL.md) | 3 — fix & validation | `gh-issue-to-pr`, mutation-testing guidance | Minimal patch + validation gate (see below) |
 | [`cs593-hw3-submit-report`](skills/cs593-hw3-submit-report/SKILL.md) | 4 — submission & reflection | `gh-issue-to-pr` publication | `HW3.md`, public fork preserving the base commit, report PDF draft + screenshot checklist |
+| [`cs593-hw3-review-pr`](skills/cs593-hw3-review-pr/SKILL.md) | loop mode — reviewer | `gh-review-pr` | Adversarial review of the current phase on the PR: re-runs claims on the exact head, tries to break them, posts one `COMMENT` verdict |
+| [`cs593-hw3-address-review`](skills/cs593-hw3-address-review/SKILL.md) | loop mode — author | `gh-address-review-comments` | Verified dispositions, append-only fixes within the phase scope, "who was right" log entries, PR replies |
+| [`cs593-hw3-verify-review`](skills/cs593-hw3-verify-review/SKILL.md) | loop mode — reviewer | `gh-verify-review-resolution` | Per-finding status on the new head, phase invariants re-checked, whether another round is justified |
 
 Each `skills/<name>/` folder holds a `SKILL.md` (Claude Code / Codex) and an `agents/openai.yaml` sidecar (Codex display metadata).
 
@@ -63,6 +66,44 @@ Example (the assignment's issue):
 ```
 
 Anything else you type after a command is passed to the agent as extra instructions for that phase (e.g. "explain why you open each file") — useful evidence of your guidance for the report.
+
+## Loop mode — adversarial author/reviewer PR loop
+
+The phases can also run as the SECQUOIA-style adversarial loop on **one draft PR
+in your fork**. Codex is the author: it runs each phase skill and addresses
+findings. Claude is the reviewer: it attacks each phase and verifies the fixes.
+The loop is driven by the `cs593-hw3` profile of SECQUOIA's `gh-pr-pipeline`.
+
+```
+for phase in reproduce, root-cause, fix-validate:
+  Codex  $cs593-hw3-<phase>          (phase 1 opens the draft PR; later phases push to it)
+  Claude /cs593-hw3-review-pr        (COMMENT review: Verdict CHANGES | CLEAN | BLOCKED)
+  ✋ human gate 1: continue | repeat | stop
+  Codex  $cs593-hw3-address-review   (only if there were findings)
+  Claude /cs593-hw3-verify-review    (another round? capped at 3)
+  ✋ human gate 2: approve → next phase | changes | reject
+then /cs593-hw3-submit-report by hand
+```
+
+One-time setup, with `base_sha` = the mandated base commit:
+
+```bash
+cd ~/proj                                           # clone whose origin is your fork
+git push origin <base_sha>:refs/heads/hw3/base-<base_ref>
+gh-pr-pipeline start https://github.com/<upstream>/issues/<N> \
+  --profile cs593-hw3 --pr-repo <you>/<proj> --base hw3/base-<base_ref>
+# create the project env inside the printed managed worktree
+# (Codex's network is limited to GitHub)
+gh-pr-pipeline run https://github.com/<upstream>/issues/<N>
+gh-pr-pipeline respond <PR-url> continue|approve ...   # at each human gate
+```
+
+The loop never touches `upstream`: no PR, comments, or cross-reference links.
+It never merges, force-pushes, or resolves threads. Both agents push with your
+GitHub account, so reviews are posted as `COMMENT` with the verdict in the body.
+Each round is logged in `hw3/agent-log.md` with "who was right", which feeds the
+reflection report. See the **Loop mode** section of
+[`cs593-hw3-conventions`](skills/cs593-hw3-conventions/SKILL.md).
 
 ## Evidence produced in the clone
 

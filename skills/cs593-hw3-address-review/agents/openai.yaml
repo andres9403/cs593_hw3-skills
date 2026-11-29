@@ -1,0 +1,4 @@
+interface:
+  display_name: "HW3 Address Review"
+  short_description: "Address reviewer findings on the HW3 PR"
+  default_prompt: "Use $cs593-hw3-address-review <PR-url> to address the latest review findings on the HW3 pull request."

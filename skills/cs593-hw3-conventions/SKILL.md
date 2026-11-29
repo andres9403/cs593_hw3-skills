@@ -1,6 +1,6 @@
 ---
 name: cs593-hw3-conventions
-description: Shared rules for the CS593 HW3 bug-fixing workflow on any repository and GitHub issue - task context file, integrity limits, workspace layout, evidence log, and human checkpoints. Read with any cs593-hw3-* phase skill; it does not authorize an action by itself.
+description: Shared rules for the CS593 HW3 bug-fixing workflow on any repository and GitHub issue - task context file, integrity limits, workspace layout, evidence log, human checkpoints, and the optional adversarial PR loop (author and reviewer agents). Read with any cs593-hw3-* phase skill; it does not authorize an action by itself.
 license: MIT
 metadata:
   author: Adapted from SECQUOIA agent-skills (gh-workflow-conventions) for CS593 HW3
@@ -26,6 +26,9 @@ Shared policy for `cs593-hw3-reproduce`, `cs593-hw3-root-cause`, `cs593-hw3-fix-
 | `test_cmd` | repository docs/CI (see Execution) | `python -m pytest -v --tb=short` |
 | `test_file` | chosen in Part 1 per repo conventions | `tests/test_issue_123.py` |
 | `target` | the public function/command/behavior the issue is about | `pkg.module.func()` |
+| `mode` | `manual` (default) or `loop` (driven by `gh-pr-pipeline --profile cs593-hw3`) | `loop` |
+| `pr_base` | loop mode: fork branch pinned at `base_sha` that the PR targets | `hw3/base-v2.4.1` |
+| `pr` | loop mode: the single draft PR in the fork, once opened | `https://github.com/me/proj/pull/1` |
 
 Also record any assignment-specific constraints the student states (forbidden versions, deadlines, required file locations).
 
@@ -84,3 +87,68 @@ Each phase ends at a checkpoint:
 - Create an isolated environment inside the clone (e.g. `.venv` via `uv`/`venv`, `node_modules` via the lockfile) without touching global installs. Verify the code under test is imported/built **from the clone** (e.g. print the module's `__file__` and version) before trusting any result.
 - Keep edits inside the clone; do not touch other checkouts. Commit only when the active phase says so. Pushing is outward-facing and needs the student's explicit go-ahead. Never open a PR against `upstream`.
 - Follow the project's style and tooling (formatters, linters, type checkers, changelog format) for any change.
+
+## Loop mode: adversarial PR review
+
+The same phases can run as an adversarial loop on **one PR in the student's
+fork**: an *author* agent (Codex) runs each phase skill and pushes it, a different
+*reviewer* agent (Claude) attacks the result, the author addresses the findings,
+and the reviewer verifies them. `gh-pr-pipeline start <issue-url> --profile
+cs593-hw3 --pr-repo <fork> --base <pr_base>` drives it and owns the stage order,
+the review-round cap (default 3), and both human gates after every phase. Loop
+mode is active when the launch prompt names the `cs593-hw3` profile or
+`hw3/context.md` says `mode: loop`. Without either, everything above applies
+unchanged.
+
+| Stage | Agent | Skill | Records with the driver |
+|---|---|---|---|
+| implement, phase 1-3 | author (Codex) | `cs593-hw3-reproduce`, `-root-cause`, `-fix-validate` | `ready` (`--pr` on phase 1), or `stop` |
+| review | reviewer (Claude) | [`cs593-hw3-review-pr`](../cs593-hw3-review-pr/SKILL.md) | `changes` for any finding, `clean` for none, `blocked` |
+| address | author (Codex) | [`cs593-hw3-address-review`](../cs593-hw3-address-review/SKILL.md) | `ready` or `blocked` |
+| verify | reviewer (Claude) | [`cs593-hw3-verify-review`](../cs593-hw3-verify-review/SKILL.md) | `clean`, `review` (another round), or `blocked` |
+
+**Authorization.** Starting the pipeline authorizes, for this issue only:
+append-only pushes to `hw3/issue-<N>[-suffix]` on `origin`; one draft PR in the
+fork against `pr_base`; reviews, comments, and replies on that PR. It does not
+authorize anything on `upstream` (no PR, comment, review, or reaction), merging,
+force-pushing, marking the PR ready, resolving threads, or changing the default
+branch. Those stay with the student and `cs593-hw3-submit-report`.
+
+**Prerequisites (student, once).**
+1. Pin the base in the fork: `git push origin <base_sha>:refs/heads/hw3/base-<base_ref>`.
+2. Run `start` without `--run`, then create the project environment inside the
+   managed worktree it prints. The driver restricts Codex's network to GitHub, so
+   the author cannot install dependencies or older releases from package indexes.
+   An oracle release needs a scratch environment prepared by the student or run by
+   the reviewer.
+3. Continue with `gh-pr-pipeline run <issue-url>`.
+
+**Rules for every loop-mode stage.**
+- Verify before the first push that `origin/<pr_base>` resolves to `base_sha`;
+  otherwise stop and report. Never target `upstream`.
+- Do not create cross-references on `upstream`. Write the issue as a code span
+  (`` `https://github.com/<upstream>/issues/<N>` ``), never as a bare link or
+  `owner/repo#N`, in commits, the PR, and comments. Plain links and `#N`
+  references notify the upstream issue.
+- The author's branch is author-owned. The reviewer never commits or pushes. It
+  works in a scratch clone of the exact PR head outside every checkout, and its
+  evidence lives in its review body.
+- The reviewer judges the PR, not the author's narrative. Every finding cites a
+  command it ran on the reviewed head, or a concrete `path:line`. The reviewer
+  describes the required behaviour but does not write production patches for the
+  author.
+- Both roles obey the integrity limits. A reviewer that cites a later upstream fix
+  commits the same violation as an author that copies one.
+- Both agents push with the same GitHub account, and GitHub forbids
+  approving or requesting changes on your own PR. Post every review as `COMMENT`
+  and put the verdict in its body (`Verdict: CHANGES | CLEAN | BLOCKED`).
+- Checkpoints: write the usual summary, screenshot list, and open doubts. Save
+  them to `hw3/checkpoints/part<N>.md` (author) and post them as a PR comment
+  marked `<!-- cs593-hw3:phase=<N>:head=<sha> -->`. Then record the driver
+  transition and stop. The driver's human gates replace "wait for the
+  student". Never cross a gate, run another stage, or launch an agent.
+- The author records every review round in `hw3/agent-log.md`
+  (`### [Part N] Review round k - ...`). For each finding it gives the reviewer's
+  claim, the disposition, and whether the reviewer or the author was right. The
+  report's reflection section depends on this record.
+
